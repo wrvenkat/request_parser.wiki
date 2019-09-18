@@ -4,7 +4,19 @@ The `__init__` method takes two keyword arguments, the `request_stream` which is
 http_request = HttpRequest(request_stream=req_stream, settings=None)
 ```
 
-### Methods
-  `parse()`         - parse the entire request.  
-  `parse_header()`  - parse only the HTTP request header.  
-  `parse_body()`    - parse only the HTTP request body.
+## Methods
+### Parsing methods
+|     |             |
+| -------------        |-------------
+|`parse()`             | parse the entire request
+|`parse_header()`      | parse only the HTTP request header
+|`parse_body()`        | parse only the HTTP request body
+
+### Accessing HTTP Information
+| Attributes      |             |
+| -------------         |-------------
+|`GET`                  | holds the URL query string in a dictionary of the format `key: [value1, value2]`
+|`POST`                 | holds the POST parameters in a form data and multipart request in a dictionary of the format `key: [value1, value2]`<br>For a `multipart/form-data` request, the `POST` attribute takes the form,<br> `param_name: [{'data' : value, key1: value1, key2: value2}]`&nbsp; where the mapping `'data': value` holds the `value` of `param_name`.
+|`FILES`       | holds the uploaded files in a `multipart/form-data` request in a dictionary of the format<br>`name: <UploadedFileObject>`&nbsp; where `name` is the value of the `name` attribute in the request
+|`META`       | holds the raw information about a request obtained from the request header. Please below image for a sample of the information contained.<br>![alt text](https://github.com/wrvenkat/request_parser/blob/master/.md/imgs/meta_dict.png)
+|         |
