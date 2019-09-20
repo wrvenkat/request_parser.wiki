@@ -23,11 +23,11 @@ http_request = HttpRequest(request_stream=req_stream, settings=None)
 
 | Access information in request line    |             |
 | -------------             |-------------
-|`get_uri(raw=False)`                                       | return the request URI includeing the scheme, host, path and query string&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>`raw`&nbsp; - if `false` encodes the path and query in `ascii`; returns as is otherwise.
-|`get_scheme()`                                             | return the scheme i.e http, https etc.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>For proxy requests, the scheme is retrieved from the request line. For normal requests, the return value is `UNKNOWN`
+|`get_uri(raw=False)`                                       | return the request URI includeing the scheme, host, path and query string<br>`raw`&nbsp; - if `false` encodes the path and query in `ascii`; returns as is otherwise.
+|`get_scheme()`                                             | return the scheme i.e http, https etc.<br>For proxy requests, the scheme is retrieved from the request line. For normal requests, the return value is `UNKNOWN`
 |`get_host()`                                             | return the host to which the request is sent. Note that for requests that are HTTP proxt compliant, the value returned is one from the request line. Otherwise, this value is the one sent in the Host header.
 |`get_path()`                                               | return the path component of the request
-|`get_full_path(force_append_slash=False, raw=False)`       | return the full path including the query string&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>`force_append_slash`&nbsp;- add a '/' if `force_append_slash` is `true` and the path doesn't end with '/'<br>`raw`&nbsp; - if `false` encodes the path and query in `ascii`; return as is otherwise.
+|`get_full_path(force_append_slash=False, raw=False)`       | return the full path including the query string<br>`force_append_slash`&nbsp;- add a '/' if `force_append_slash` is `true` and the path doesn't end with '/'<br>`raw`&nbsp; - if `false` encodes the path and query in `ascii`; return as is otherwise.
 |`get_protocol_info()`       | returns information about the protocol in use from the request line. For example, `HTTP/1.1`
 <br>
 Most of the above methods have setters to modify the information in the object.
