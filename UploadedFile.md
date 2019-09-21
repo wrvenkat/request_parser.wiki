@@ -2,6 +2,7 @@
 An `UploadedFile` class represents a file that was part of a `multipart/form-data` request. Such a file may be in-memory - `InMemoryUploadedFile`; or on-disk - `TemporaryUploadedFile`. However, this information is usually opaque to the API users.  
 
 An `UploadedFile` is a sub-class of `File` and hence exposes the same API as that of `File`. However, it also exposes the following attributes,  
+
 |     |             |
 | -------------        |-------------
 |`name`             | name of the fie as specified in the `name` parameter in the `multipart` header
