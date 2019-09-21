@@ -5,7 +5,7 @@ An `UploadedFile` is a sub-class of `File` and hence exposes the same API as tha
 
 |     |             |
 | -------------        |-------------
-|`name`             | name of the fie as specified in the `name` parameter in the `multipart` header
+|`name`             | name of the file as specified in the `name` parameter in the `multipart` header
 |`size`             | size of the file in bytes
 |`content_type`      | content type of the uploaded file
 |`charset`        | encoding set in the `multipart` header
