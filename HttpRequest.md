@@ -33,7 +33,9 @@ http_request = HttpRequest(request_stream=req_stream, settings=None)
 Most of the above methods have setters to modify the information in the object.
 
 #### Accessing request body
-`body()`&nbsp;&nbsp;-&nbsp;&nbsp;for requests of type `application/x-www-form-urlencoded` and `multipart/form-data`, the request information can be directly accessed from the attribtues. However, for requests of other type, `body()` can be used to get the raw request body.  
+##### `body()`
+for requests of type `application/x-www-form-urlencoded` and `multipart/form-data`, the request information can be directly accessed from the attribtues. However, for requests of other type, `body()` can be used to get the raw request body.  
+
 For the above mentioned request types, reading the body using `body()` after the body has been parsed raises `RawPostDataException`. This is because the raw body has already been consumed. If at all access to the raw body is required, it can be accessed right after a call to `parse_header()`.  
 
 `body()`&nbsp;raises `RequestDataTooBig` whent the size of the raw request body exceeds the value of `Settings` attribute `DATA_UPLOAD_MAX_MEMORY_SIZE`.
